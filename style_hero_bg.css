@@ -1,0 +1,528 @@
+/* Base */
+:root{
+  --emerald-25:#f2fbf6; --emerald-50:#e6f7ee; --emerald-100:#c9efde; --emerald-600:#059669; --emerald-700:#047857;
+  --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --bg:#ffffff; --shadow:0 10px 30px rgba(2,6,23,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";color:var(--text);background:linear-gradient(to bottom,var(--emerald-25),#fff)}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 16px}
+.center{text-align:center}
+.text-emerald{color:var(--emerald-700)}
+.gap{display:flex;gap:12px;align-items:center}
+
+/* Buttons */
+.btn{appearance:none;border:1px solid transparent;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;transition:.2s;}
+.btn--primary{background:var(--emerald-600);color:#fff}
+.btn--primary:hover{filter:brightness(.95)}
+.btn--outline{background:#fff;border-color:var(--border);}
+.btn--outline:hover{border-color:var(--emerald-600)}
+.btn--ghost{background:transparent;border-color:transparent}
+.btn--ghost:hover{background:var(--emerald-50)}
+.btn--light{background:#fff;color:var(--emerald-700)}
+.btn--sm{padding:8px 12px;font-size:.9rem}
+
+/* Navbar */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav__inner{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--emerald-600);color:#fff;font-size:18px}
+.brand__name{font-weight:700}
+.nav__links{display:none;gap:24px}
+.nav__links a{color:#334155;text-decoration:none}
+.nav__links a:hover{color:var(--emerald-700)}
+.nav__cta{display:none;gap:8px}
+.nav__toggle{display:inline-flex;background:transparent;border:0;font-size:22px}
+@media (min-width: 768px){
+  .nav__links{display:flex}
+  .nav__cta{display:flex}
+  .nav__toggle{display:none}
+}
+
+/* Hero */
+
+
+/* overlay-ն հանում ենք, որ նկարն ամբողջությամբ երևա */
+/* .hero::after{...} — ՋՆՋՎԱԾ */
+
+.hero__content{position:relative;padding:96px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#658a77;color:var(--emerald-700);padding:6px 10px;border-radius:999px;font-weight:600}
+.hero h1{font-size:42px;line-height:1.1;margin:14px 0 8px}
+/* hero-ի տեքստերը բաց ֆոնի վրա ընթեռնելի դարձնելու համար */
+.hero h1,
+.hero .pill,
+.hero .hero__actions .btn--outline{color:#fff}
+.hero .btn--outline{background:transparent;border-color:#fff}
+.hero .btn--outline:hover{border-color:#fff;filter:brightness(1.1)}
+
+.hero__actions{display:flex;gap:10px;margin:18px 0 0}
+@media (min-width: 768px){
+  .hero h1{font-size:56px}
+}
+
+/* Sections */
+.section{padding:72px 0}
+.section--tint{background:linear-gradient(to bottom,#fff,var(--emerald-50))}
+.section__header{margin-bottom:28px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-700);font-weight:600;font-size:12px}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:1fr}
+@media (min-width: 900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+/* Cards */
+.card{border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:var(--shadow);padding:18px}
+.icon{width:40px;height:40px;border-radius:12px;background:var(--emerald-50);display:grid;place-items:center;color:var(--emerald-700);font-size:18px}
+
+/* Impact */
+.impact{display:grid;gap:28px;align-items:center}
+@media (min-width: 900px){.impact{grid-template-columns:1.2fr 1fr}}
+.impact__media{position:relative}
+.impact__media img{border-radius:18px;box-shadow:var(--shadow)}
+.badge{position:absolute;left:-16px;bottom:-16px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);width:240px}
+.badge__label{font-size:12px;color:var(--muted)}
+.badge__value{font-size:28px;font-weight:700;color:var(--emerald-700)}
+.badge__sub{font-size:11px;color:var(--muted)}
+
+/* CTA */
+.cta{padding:72px 0}
+.cta__inner{background:var(--emerald-700);color:#fff;border-radius:24px;padding:28px 20px;position:relative;overflow:hidden;display:grid;gap:14px}
+@media (min-width: 900px){.cta__inner{grid-template-columns:1.2fr 1fr;align-items:center;padding:42px}}
+.cta__inner::before,.cta__inner::after{content:"";position:absolute;border-radius:999px;background:rgba(4,120,87,.35);filter:blur(20px)}
+.cta__inner::before{width:220px;height:220px;right:-60px;top:-60px}
+.cta__inner::after{width:300px;height:300px;left:-80px;bottom:-100px}
+.cta__form{display:flex;gap:10px}
+.cta__form input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.9)}
+.btn--light{border:1px solid rgba(255,255,255,.75)}
+
+/* Footer */
+.footer{border-top:1px solid var(--border);background:#fff}
+.footer__grid{display:grid;gap:20px;padding:36px 0}
+@media (min-width: 900px){.footer__grid{grid-template-columns:repeat(4,1fr)}}
+.footer h4{margin:0 0 10px}
+.footer ul{margin:0;padding:0;list-style:none}
+.footer ul li{margin:6px 0}
+.footer a{text-decoration:none;color:inherit}
+.footer a:hover{color:var(--emerald-700)}
+.footer .socials{display:flex;gap:10px;margin:10px 0}
+.footer__legal{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding:14px 0;color:var(--muted);gap:12px}
+.footer .links{display:flex;gap:12px}
+
+/* Utilities */
+.section .quote p{margin:10px 0}
+.stars{color:#f59e0b}
+
+/* Reveal classes (injected in JS too — թողնում ենք redundancy-ի դեպքում) */
+.will-reveal{opacity:0;transform:translateY(18px);transition:.6s ease}
+.reveal{opacity:1;transform:none}
+/* ============ Products — Deluxe look ============ */
+
+/* ընդհանուր card բարձրացում և մաքուր ստվեր */
+.product.card{
+  position: relative;
+  border: 1px solid rgba(2,6,23,.06);
+  border-radius: 20px;
+  background: linear-gradient(180deg,#fff, #fbfbfb);
+  box-shadow:
+    0 1px 2px rgba(2,6,23,.06),
+    0 12px 30px rgba(2,6,23,.08);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  overflow: hidden;
+}
+.product.card:hover{
+  transform: translateY(-6px);
+  border-color: rgba(4,120,87,.18);
+  box-shadow:
+    0 6px 14px rgba(2,6,23,.06),
+    0 24px 48px rgba(4,120,87,.18);
+}
+
+/* media բլոկ՝ կլոր անկյուններ, լուսային շող և scale hover */
+.product__media{
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow:hidden;
+  background: #f1f5f9;
+  isolation:isolate; /* overlay-ները ճիշտ շերտավորվեն */
+}
+.product__media::after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(120% 100% at 100% 0%, rgba(4,120,87,.18), transparent 50%);
+  mix-blend-mode:multiply;
+  pointer-events:none;
+  opacity:.6;
+  transition: opacity .3s ease;
+}
+.product.card:hover .product__media::after{ opacity: .85; }
+.product__media img{
+  width:100%; height:100%; object-fit:cover;
+  transform: scale(1.02);
+  transition: transform .5s ease;
+}
+.product.card:hover .product__media img{ transform: scale(1.06); }
+
+/* վերնագիր + տեքստի hierarchy */
+.product__body{ padding: 16px 16px 18px; }
+.product__body h3{
+  margin: 2px 0 6px;
+  font-size: 1.05rem;
+  letter-spacing:.2px;
+}
+.product__body .muted{ color:#475569; } /* մի քիչ մուգ՝ ընթեռնելի */
+
+/* գնի badge՝ ապակե թեթևությամբ */
+.product__row{
+  display:flex; align-items:center; justify-content:space-between; margin-top:10px;
+}
+.price{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 10px;
+  border-radius: 999px;
+  background: rgba(4,120,87,.08);
+  color: var(--emerald-700);
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(4,120,87,.15);
+}
+
+/* կոճակ՝ micro-interaction */
+.product .btn--primary{
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(4,120,87,.25);
+  transform: translateZ(0);
+  transition: transform .18s ease, box-shadow .2s ease, filter .2s ease;
+}
+.product .btn--primary:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow: 0 10px 24px rgba(4,120,87,.35);
+}
+
+/* փոքր info ribbon (ըստ ցանկության՝ դիմացը աջ վերևում) */
+.product.card::before{
+  content:"Նոր";
+  position:absolute; top:12px; right:12px;
+  font-size:11px; font-weight:700; letter-spacing:.06em;
+  padding:6px 8px; border-radius:999px;
+  background: linear-gradient(90deg, var(--emerald-600), #10b981);
+  color:#fff;
+  box-shadow: 0 6px 16px rgba(16,185,129,.35);
+  opacity:.0; transform: translateY(-6px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.product.card:hover::before{ opacity:1; transform:none; }
+
+/* փոքր էկրանների fine-tune */
+@media (max-width: 899px){
+  .product.card{ border-radius:18px; }
+  .product__media{ border-radius:14px; }
+  .product__body{ padding:14px; }
+}
+
+/* section header-ին էլ փոքր շեշտադրում, որ նոր բաժինը standout լինի */
+#products .section__header h2{
+  position:relative;
+}
+#products .section__header h2::after{
+  content:"";
+  position:absolute; left:50%; transform:translateX(-50%);
+  bottom:-10px; width:72px; height:3px;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--emerald-600), #10b981);
+  opacity:.9;
+}
+.nav__inner img{
+  height: 45px;
+  width: 60px;
+  border-radius: 25%;
+}
+.footer__grid img{
+   height: 45px;
+  width: 60px;
+  border-radius: 100%;
+}
+.text-emerald{
+  color: #16eab5d9;
+}
+/* Desktop – մնում է flex */
+.nav__links, .nav__cta { display: flex; gap: 24px; }
+
+/* Mobile – push-down dropdown (static flow, scroll OK) */
+@media (max-width: 768px){
+  .nav__links, .nav__cta{
+    display: none;              /* սկզբում փակ */
+    position: static;           /* ✅ այլևս ոչ absolute/fixed */
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(2,6,23,.06);
+  }
+  .nav__links.active, .nav__cta.active{
+    display: flex;              /* բացված վիճակ */
+  }
+
+  .nav__toggle{
+    display: inline-flex;
+    background: transparent;
+    border: 0;
+    font-size: 26px;
+    cursor: pointer;
+  }
+}
+  /* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  background:#fff;
+}
+
+.footer__grid {
+  display: grid;
+  gap: 20px;
+  padding: 36px 0;
+}
+
+/* Desktop – 4 column */
+@media (min-width: 900px){
+  .footer__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet (768px–899px) – 2 column */
+@media (min-width: 768px) and (max-width: 899px){
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (<768px) – 1 column */
+@media (max-width: 767px){
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.grid-3 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr; /* mobile default */
+}
+
+@media (min-width: 900px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr); /* desktop – 4 column */
+  }
+}
+.section{
+  background-color: #b8cdad;
+}
+.product__media{
+  aspect-ratio: 1 / 1;             /* քառակուսի վիտրինա */
+  background:#f1f5f9; border-radius:16px; overflow:hidden;
+}
+.product__media img{
+  width:100%; height:100%;
+  object-fit: cover;                /* կամ contain՝ առանց կտրելու */
+}
+/* --- Product strip: մեկ տողով, փոքր քարտերով --- */
+.product-strip{
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.product-strip::-webkit-scrollbar{ height: 8px; }
+.product-strip::-webkit-scrollbar-thumb{
+  background: #e2e8f0; border-radius: 999px;
+}
+
+/* փոքր, կոմպակտ քարտ */
+.product-strip .product.card{
+  min-width: 220px;          /* 👉 քարտի լայնքը */
+
+
+}
+.product-strip .product__media img{
+  width: 100%; 
+  height: 100%;
+  object-fit: cover;  /* 👈 այսպես լիարժեք կլցնի */
+}
+
+.product-strip .product__media img{
+  width: 100%; height: 100%;
+  object-fit: contain;       /* ամբողջ նկարը, առանց կտրելու */
+}
+
+/* տեքստերը կոմպակտ */
+.product-strip .product__body{ padding: 10px 4px 0; }
+.product-strip h3{ font-size: 0.98rem; margin: 4px 0 4px; }
+.product-strip .muted{ font-size: 0.9rem; }
+.product-strip .price{
+  font-size: 0.95rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(4,120,87,.08);
+  color: var(--emerald-700);
+  border: 1px solid rgba(4,120,87,.15);
+}
+
+/* մեծ էկրաններին՝ կենտրոնացրած strip */
+@media (min-width: 1100px){
+  .product-strip{ justify-content: center; }
+}
+
+.product-strip img{
+  width: 26px;
+}
+
+/* === HERO (fixed, no-repeat, full cover) === */
+.hero{
+  position: relative;
+  min-height: 68vh;       /* որ hero-ն երևա բարձրտարած */
+  overflow: hidden;       /* ← ստորակետը ջնջված է */
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('./2025-10-01\ 10.19.10.jpg');
+  background-size: cover;      /* նկարն ամբողջությամբ կփակի */
+  background-position: center; /* կենտրոնում */
+  background-repeat: no-repeat;/* այլևս չի կրկնվի */
+}
+
+
+/* hero-ի բովանդակությունը մնում է վերևում */
+.hero__content{
+  position: relative;
+  padding: 96px 0;
+}
+:root{
+  --emerald:#047857;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(2,6,23,.08);
+}
+
+  
+html,body{margin:0}
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--ink);
+  background:#f7faf7;
+}
+
+/* Section */
+.items{max-width:1120px;margin:32px auto;padding:0 16px}
+.items__title{
+  margin:0 0 16px;
+  font-size:clamp(22px,2.6vw,28px);
+}
+
+/* Grid: always one row with 5 compact cards on desktop; wraps on small */
+.items__grid{
+  display:grid;
+  gap:14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 1100px){ .items__grid{ grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 900px){ .items__grid{ grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px){ .items__grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px){ .items__grid{ grid-template-columns: 1fr; } }
+
+/* Card */
+.item{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.item:hover{
+  transform: translateY(-4px);
+  border-color: rgba(4,120,87,.25);
+  box-shadow: 0 12px 36px rgba(4,120,87,.18);
+}
+
+/* Media (make images fully visible, no crop) */
+.item__media{
+  background:#f1f5f9;
+  aspect-ratio: 4 / 3;      /* կոմպակտ */
+  display:grid; place-items:center;
+}
+.item__media img{
+  width:100%; height:100%;
+  object-fit: contain;      /* ⬅️ ամբողջ նկարը երևա */
+}
+
+/* Body */
+.item__body{padding:10px 12px}
+.item__name{
+  margin:2px 0 6px;
+  font-size:clamp(14px,2.2vw,16px);
+  text-align: center;
+}
+.item__row{
+  display:flex; align-items:center; justify-content:space-between;
+}
+.item__price{
+  display:inline-flex; align-items:center;
+  padding:4px 8px; border-radius:999px;
+  background:rgba(4,120,87,.08); color:var(--emerald);
+  border:1px solid rgba(4,120,87,.18);
+  font-weight:700; font-size:0.95rem;
+}
+
+/* Button */
+.btn{
+  appearance:none; border:0; cursor:pointer;
+  padding:8px 10px; border-radius:10px;
+  background:var(--emerald); color:#fff; font-weight:600;
+  transition: filter .2s ease, transform .15s ease;
+}
+.btn:hover{ filter:brightness(.96); transform:translateY(-1px); }
+.btn:active{ transform:translateY(0); }
+
+.socials {
+  display:flex; gap:12px; align-items:center;
+}
+
+.social {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 12px; border-radius:999px;
+  border:1px solid #e2e8f0; color:#0f172a; text-decoration:none;
+  transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+  background:#fff;
+}
+.social:hover {
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(2,6,23,.08);
+  border-color:#cbd5e1;
+}
+
+.social--ig { color:#d946ef; }      /* մանուշակագույն շեշտ */
+.social--ig:hover { box-shadow:0 8px 20px rgba(217,70,239,.18); }
+
+.social--wa { color:#16a34a; }      /* կանաչ շեշտ */
+.social--wa:hover { box-shadow:0 8px 20px rgba(22,163,74,.18); }
+
+.social svg { display:block; }
+.social span { font-weight:600; font-size:.95rem; }
+
+/* Կոմպակտ տեսք՝ բջջայինում */
+@media (max-width: 520px){
+  .social { padding:8px 10px; }
+  .social span { display:none; } /* մնում են միայն آئկոնները */
+}
